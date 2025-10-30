@@ -1,0 +1,43 @@
+# =======================================================
+# 🧩 Project Dependencies — Demand Forecasting API
+# =======================================================
+# ✅ Works with: Python 3.13.x (Mac ARM64 / M1–M4)
+# 💡 Note: Using TensorFlow 2.20.0, which supports Python 3.13+
+# =======================================================
+
+
+# -------------------------------
+# 🧠 Core API Framework
+# -------------------------------
+fastapi==0.115.4
+uvicorn==0.30.6
+
+
+# -------------------------------
+# 🗄️ Database + Auth
+# -------------------------------
+SQLAlchemy==2.0.36
+psycopg2-binary==2.9.10
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+
+# -------------------------------
+# ⚙️ Utilities
+# -------------------------------
+schedule==1.2.1
+python-dateutil==2.9.0.post0
+pydantic[email]==2.9.2
+bcrypt==4.2.0
+
+
+# -------------------------------
+# 📈 ML / Forecasting
+# -------------------------------
+tensorflow==2.20.0          # ✅ Official TensorFlow 2.20 build for macOS ARM + Python 3.13
+scikit-learn==1.5.2         # ✅ Fully prebuilt binary — no manual compilation needed
+numpy>=2.1.0                # ✅ Required by TensorFlow on Python 3.13+
+pandas==2.2.3
+matplotlib==3.9.2
+python-dotenv==1.0.1

@@ -58,3 +58,12 @@ def decode_access_token(token: str):
     except JWTError as e:
         print(f"JWT Error: {e}")
         return None
+    
+def get_current_user(token: str = None):
+    """Bypass authentication for development & testing"""
+    # This returns a mock user object — no token verification
+    return {
+        "id": 1,
+        "username": "testuser",
+        "email": "test@example.com"
+    }

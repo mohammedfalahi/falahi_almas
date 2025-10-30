@@ -1,0 +1,14 @@
+{
+  "name": "api-docs",
+  "version": "1.0.0",
+  "description": "API documentation for the application",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "author": "",
+  "license": "ISC"
+}
