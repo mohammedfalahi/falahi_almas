@@ -12,36 +12,64 @@ This document outlines the various API endpoints available in the application, i
 
 ### 2. Get User Profile
 
-- **Method:** GET
-- **Path:** `/api/user/profile`
-- **Description:** Retrieves the profile information of the authenticated user.
+```markdown
+# API Reference — Endpoints (concise)
 
-### 3. Update User Profile
+This page lists the main endpoints frontend developers will call. All endpoints live under the server root (e.g. `http://localhost:8000`).
 
-- **Method:** PUT
-- **Path:** `/api/user/profile`
-- **Description:** Updates the profile information of the authenticated user.
+Authentication
+- POST /auth/signup — Register a new user
+	- Body: { username, email, password }
+	- Response: { id, username, email, access_token, token_type }
 
-### 4. List All Users
+- POST /auth/login — Login and receive JWT token
+	- Body: { email, password }
+	- Response: { access_token, token_type, user }
 
-- **Method:** GET
-- **Path:** `/api/users`
-- **Description:** Retrieves a list of all users in the system.
+User
+- GET /user/profile — Get current user profile (Auth required)
+- PUT /user/profile — Update current user profile (Auth required)
+- GET /user/notifications — Get user notifications (Auth required)
 
-### 5. Delete User
+Medicines
+- GET /medicines — List medicines (pagination, search, sorting)
+	- Query params: page, page_size, search, sort_by, sort_order
+	- Response: { success: true, data: { medicines: [...], pagination: {...} } }
+- GET /medicines/{medicine_id} — Get medicine details
+- POST /medicines — Create medicine (Auth required)
+- PUT /medicines/{medicine_id} — Update medicine
+- DELETE /medicines/{medicine_id} — Delete medicine
 
-- **Method:** DELETE
-- **Path:** `/api/user/{id}`
-- **Description:** Deletes a user by their ID.
+Sales
+- POST /sales — Record a new sale (Auth required)
+	- Body: { medicine_id, quantity_sold, sold_at (optional), unit_price (optional) }
+	- Response: sales record
+- GET /sales/medicine/{medicine_id} — Get sales history for a medicine
+- GET /sales/reorder-recommendations — AI-based reorder recommendations
+- POST /sales/validate-reorder — Validate a reorder decision (params: medicine_id, order_quantity)
 
-### 6. Create New User
+Inventory
+- GET /inventory/status — Get inventory status (optional medicine_id)
+- GET /inventory/expiring-soon — Items expiring soon (days_ahead)
+- GET /inventory/low-stock — List low stock medicines
+- GET /inventory/{medicine_id}/movements — Stock movements history
+- PUT /inventory/bulk-update — Bulk update stock levels (Auth required)
 
-- **Method:** POST
-- **Path:** `/api/users`
-- **Description:** Creates a new user in the system.
+Forecast
+- GET /forecast/summary — Forecast summary for all medicines
+- GET /forecast/medicine/{medicine_id} — Forecast for one medicine
+- POST /forecast/update-all — Recompute and update forecasts for all medicines
+- POST /forecast/medicine/{medicine_id}/save — Save forecast for a medicine
+- GET /forecast/alerts-with-forecast — Low stock alerts enriched with forecast
 
-### 7. User Logout
+Alerts
+- GET /alerts — List alerts (filter by alert_type)
+- GET /alerts/{alert_id} — Get alert details
+- POST /alerts/{alert_id}/action?action=reorder|recall|dispose|ignore — Take action on alert
+- POST /alerts/generate — Trigger alert generation
 
-- **Method:** POST
-- **Path:** `/api/auth/logout`
-- **Description:** Logs out the authenticated user and invalidates the token.
+Notes
+- Authenticated endpoints require an `Authorization: Bearer <token>` header.
+- Observe request/response models in `app/schemas.py` for exact fields and types.
+- For quick examples, see `../examples/api-requests.md`.
+```
