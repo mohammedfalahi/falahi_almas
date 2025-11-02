@@ -24,6 +24,7 @@ class Medicine(Base):
     safety_stock = Column(Integer, nullable=False)
     lead_time_days = Column(Integer, nullable=False)
     expiry_date = Column(Date, nullable=False)
+    initial_stock = Column(Integer, default=0, nullable=False)  # ✅ Added this line
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
     
     stock = relationship("Stock", back_populates="medicine", uselist=False)
